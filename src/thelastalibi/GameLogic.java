@@ -19,36 +19,24 @@ public class GameLogic {
 
         initializeRooms();
 
-        currentRoomName = "Living Room";
+        currentRoomName = "Study";
     }
 
     // Create all game rooms and their objects
     private void initializeRooms() {
 
-        rooms.put("Living Room",
-            new Room("Living Room",
-                new String[]{"sofa", "table"}));
+    rooms.put("Study",
+        new Room("Study",
+            new String[]{"desk", "letter", "clock"}));
 
-        rooms.put("Kitchen",
-            new Room("Kitchen",
-                new String[]{"knife", "cupboard"}));
+    rooms.put("Library",
+        new Room("Library",
+            new String[]{"bookshelf", "photograph", "book"}));
 
-        rooms.put("Bedroom",
-            new Room("Bedroom",
-                new String[]{"drawer", "bed"}));
-
-        rooms.put("Study",
-            new Room("Study",
-                new String[]{"desk", "bookshelf"}));
-
-        rooms.put("Library",
-            new Room("Library",
-                new String[]{"diary", "book"}));
-
-        rooms.put("Basement",
-            new Room("Basement",
-                new String[]{"box", "shelf"}));
-    }
+    rooms.put("Dining Room",
+        new Room("Dining Room",
+            new String[]{"dining table", "glass", "chair"}));
+}
 
     // Start a new game
     public void startNewGame() {
@@ -59,7 +47,7 @@ public class GameLogic {
             room.resetRoom();
         }
 
-        currentRoomName = "Living Room";
+        currentRoomName = "Study";
 
     }
 

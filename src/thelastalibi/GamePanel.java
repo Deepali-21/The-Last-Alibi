@@ -4,24 +4,25 @@ package thelastalibi;
 import javax.swing.*;
 import java.awt.*;
 import java.io.File;
-import java.util.ArrayList;
+
 import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
 
 public class GamePanel extends JPanel {
 
     private GameWindow window;
+    private Game gameLogic;
     private JPanel roomPanel;
     private JPanel objectBar;   
     private JLabel roomTitle;
     private DefaultListModel<String> inventoryModel;
     private String currentRoom = "Study";
 
-    private ArrayList<String> collectedClues =
-        new ArrayList<>();
+    
 
-    public GamePanel(GameWindow window) {
+    public GamePanel(GameWindow window,Game gameLogic) {
         this.window = window;
+        this.gameLogic = gameLogic;
 
         setLayout(new BorderLayout());
         setBackground(new Color(30, 25, 25));
@@ -131,17 +132,27 @@ public class GamePanel extends JPanel {
     }
 
     private JButton createButton(String text) {
-        JButton button = new JButton(text);
-        button.setFont(new Font("Serif", Font.BOLD, 14));
-        button.setBackground(new Color(105, 45, 40));
-        button.setForeground(Color.WHITE);
-        button.setFocusPainted(false);
-        button.setCursor(new Cursor(Cursor.HAND_CURSOR));
-        return button;
-    }
+    JButton button = new JButton(text);
+
+    button.setFont(new Font("Serif", Font.BOLD, 14));
+
+    button.setBackground(new Color(105, 45, 40));
+    button.setForeground(new Color(35, 25, 25));
+
+    button.setOpaque(true);
+    button.setContentAreaFilled(true);
+    button.setBorderPainted(true);
+    button.setFocusPainted(false);
+
+    button.setCursor(new Cursor(Cursor.HAND_CURSOR));
+
+    return button;
+}
 
     private void changeRoom(String room) {
-        currentRoom = room;
+        gameLogic.changeRoom(room);
+currentRoom = gameLogic.getCurrentRoomName();
+        
         roomTitle.setText(room.toUpperCase());
 
         // Clear only the button bar, NOT roomPanel
@@ -193,30 +204,27 @@ public class GamePanel extends JPanel {
         roomPanel.repaint();
     }
     private void investigateObject(String object) {
-        String clue = object + " (" + currentRoom + ")";
 
-        if (!collectedClues.contains(clue)) {
-            collectedClues.add(clue);
-            inventoryModel.addElement(clue);
+    String objectId = object.replace("Examine ", "")
+                            .toLowerCase();
 
-            JOptionPane.showMessageDialog(
-                this,
-                "You investigated: " + object
-                + "\nA new clue has been added to your inventory!",
-                "Clue Discovered",
-                JOptionPane.INFORMATION_MESSAGE
-            );
-        } else {
-            JOptionPane.showMessageDialog(
-                this,
-                "You have already investigated this object."
-            );
-        }
+    String result = gameLogic.getCurrentRoomName();
+
+    gameLogic.investigate(objectId);
+
+    refreshInventory();
+
+    JOptionPane.showMessageDialog(
+        this,
+        "You investigated: " + object
+    );
+}
+  public void refreshInventory() {
+
+    inventoryModel.clear();
+
+    for (String clue : gameLogic.getInventory()) {
+        inventoryModel.addElement(clue);
     }
-    public void refreshInventory() {
-        inventoryModel.clear();
-        for (String clue : collectedClues) {
-            inventoryModel.addElement(clue);
-        }
-    }
+}  
 }

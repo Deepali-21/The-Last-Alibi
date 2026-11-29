@@ -4,11 +4,13 @@ package thelastalibi;
 import javax.swing.*;
 import java.awt.*;
 
+
 public class GameWindow extends JFrame {
 
     private CardLayout cardLayout;
     private JPanel mainContainer;
     private GamePanel game;
+    private Game gameLogic;
 
     public static final String MENU = "MENU";
     public static final String INSTRUCTIONS = "INSTRUCTIONS";
@@ -38,7 +40,8 @@ public class GameWindow extends JFrame {
         InstructionsPanel instructions = new InstructionsPanel(this);
         StoryPanel story = new StoryPanel(this);
 
-        game = new GamePanel(this);
+       gameLogic = new Game();
+game = new GamePanel(this, gameLogic);
         // Temporary screens. Teammates will replace these with their own panels.
         PlaceholderPanel puzzle = new PlaceholderPanel(
             this, "PUZZLE",
