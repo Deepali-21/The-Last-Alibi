@@ -1,4 +1,3 @@
-
 package thelastalibi;
 
 import javax.swing.*;
@@ -9,6 +8,7 @@ public class GameWindow extends JFrame {
 
     private CardLayout cardLayout;
     private JPanel mainContainer;
+    private JPanel endingPanel;
     private GamePanel game;
     private Game gameLogic;
 
@@ -47,17 +47,10 @@ game = new GamePanel(this, gameLogic);
             this, "PUZZLE",
             "Puzzle screen. Member 3 will replace this panel.", GAME
         );
-        PlaceholderPanel interrogation = new PlaceholderPanel(
-            this, "INTERROGATION",
-            "Suspect interrogation. Member 4 will replace this panel.", GAME
-        );
-        PlaceholderPanel accusation = new PlaceholderPanel(
-            this, "ACCUSATION",
-            "Final accusation. Member 4 will replace this panel.", GAME
-        );
-        PlaceholderPanel ending = new PlaceholderPanel(
-            this, "THE END",
-            "Ending screen. Member 4 will replace this panel.", MENU
+        InterrogationPanel interrogation = new InterrogationPanel(() -> showAccusationScreen(), () -> showGameScreen());
+        AccusationPanel accusation = new AccusationPanel(
+            () -> gameLogic.hasClue("Hidden Company Ledger") && gameLogic.hasClue("Secret Handwritten Note"),
+            won -> showEnding(won), () -> showGameScreen()
         );
 
         // Add screens
@@ -68,7 +61,6 @@ game = new GamePanel(this, gameLogic);
         mainContainer.add(puzzle, PUZZLE);
         mainContainer.add(interrogation, INTERROGATION);
         mainContainer.add(accusation, ACCUSATION);
-        mainContainer.add(ending, ENDING);
 
         add(mainContainer);
 
@@ -93,6 +85,19 @@ game = new GamePanel(this, gameLogic);
 
     public void updateInventory() {
         game.refreshInventory();
+    }
+
+    public void showEnding(boolean won) {
+    if (endingPanel != null) {
+        mainContainer.remove(endingPanel);
+    }
+    endingPanel = new EndingPanel(won, () -> {
+        gameLogic.startNewGame();
+        updateInventory();
+        showScreen(MENU);
+    });
+    mainContainer.add(endingPanel, ENDING);
+    showScreen(ENDING);
     }
     
 }
