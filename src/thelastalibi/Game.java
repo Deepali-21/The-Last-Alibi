@@ -1,5 +1,5 @@
-
 package thelastalibi;
+import puzzles.*;
 
 import java.util.List;
 
@@ -9,6 +9,11 @@ public class Game implements GameActions {
 
     public Game() {
         gameLogic = new GameLogic();
+    }
+
+    public void unlockClue(String clueName)
+    {
+        gameLogic.unlockClue(clueName);
     }
 
     @Override
