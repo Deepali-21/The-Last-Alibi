@@ -1,6 +1,4 @@
 
-
-
 package puzzles;
 
 import java.util.ArrayList;
@@ -11,7 +9,6 @@ public class PuzzleManager
     private HashMap<String, Clue> clues;
     private HashMap<String, Puzzle> puzzles;
 
-    // Constructor
     public PuzzleManager(String drawerAnswer,
                          String bookshelfAnswer)
     {
@@ -57,7 +54,7 @@ public class PuzzleManager
             "C5",
             "Broken Glass",
             "Suggests a struggle occurred.",
-            "Study"
+            "Dining Room"
         ));
 
         clues.put("C6", new Clue(
@@ -80,14 +77,21 @@ public class PuzzleManager
 
         Puzzle drawerPuzzle = new Puzzle(
             "P1",
-            "The year our partnership began holds the key.",
+
+            "<html><center>"
+            + "The year our partnership began holds the key."
+            + "<br>Enter the four-digit year."
+            + "</center></html>",
+
             drawerAnswer,
-            "Look for the year mentioned in the company document.",
+
+            "Examine the letter in the Study. "
+            + "It contains the original partnership agreement.",
+
             drawerClues
         );
 
         puzzles.put("P1", drawerPuzzle);
-
 
         ArrayList<String> bookshelfClues =
             new ArrayList<String>();
@@ -97,28 +101,34 @@ public class PuzzleManager
 
         Puzzle bookshelfPuzzle = new Puzzle(
             "P2",
-            "Arrange the books in the correct sequence.",
+
+            "<html><center>"
+            + "Arrange the books in the correct colour sequence."
+            + "<br>Enter three colours separated by commas."
+            + "</center></html>",
+
             bookshelfAnswer,
-            "Pay attention to the order mentioned in the handwritten instructions.",
+
+            "Examine the book in the Library. "
+            + "The handwritten message describes three colours "
+            + "in the correct order.",
+
             bookshelfClues
         );
 
         puzzles.put("P2", bookshelfPuzzle);
     }
 
-    // Get a clue using its ID
     public Clue getClue(String clueId)
     {
         return clues.get(clueId);
     }
 
-    // Get a puzzle using its ID
     public Puzzle getPuzzle(String puzzleId)
     {
         return puzzles.get(puzzleId);
     }
 
-    // Check whether a puzzle is solved
     public boolean isPuzzleSolved(String puzzleId)
     {
         Puzzle puzzle = puzzles.get(puzzleId);
@@ -131,7 +141,6 @@ public class PuzzleManager
         return puzzle.isSolved();
     }
 
-    // Get hint using puzzle ID
     public String getPuzzleHint(String puzzleId)
     {
         Puzzle puzzle = puzzles.get(puzzleId);
@@ -144,7 +153,6 @@ public class PuzzleManager
         return puzzle.getHint();
     }
 
-    // Get number of attempts for a puzzle
     public int getPuzzleAttempts(String puzzleId)
     {
         Puzzle puzzle = puzzles.get(puzzleId);
@@ -157,7 +165,7 @@ public class PuzzleManager
         return puzzle.getAttempts();
     }
 
-    // Submit answer and return unlocked clues
+    // Validate answer and return unlocked clues
     public ArrayList<Clue> submitAnswer(
         String puzzleId, String userAnswer)
     {
